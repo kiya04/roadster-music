@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+button {
+  background: #E60000;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="roadster_audio.mp3" loop></audio>
+
+<button id="playButton" aria-label="Play music" onclick="toggleMusic()">▶</button>
+
+<script>
+const music = document.getElementById("music");
+const button = document.getElementById("playButton");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      button.textContent = "❚❚";
+      button.setAttribute("aria-label", "Pause music");
+    } catch (error) {
+      console.error(error);
+    }
+  } else {
+    music.pause();
+    button.textContent = "▶";
+    button.setAttribute("aria-label", "Play music");
+  }
+}
+</script>
+
+</body>
+</html>
